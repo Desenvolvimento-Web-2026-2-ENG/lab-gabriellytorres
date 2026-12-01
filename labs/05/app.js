@@ -1,5 +1,5 @@
+const CHAVE_STORAGE = "lista_compras_itens";
 const LIMITE = 100;
-let itens = [];
 
 const inputNome = document.querySelector("#nome");
 const inputPreco = document.querySelector("#preco");
@@ -16,6 +16,38 @@ const elDesconto = document.querySelector("#desconto");
 const elStatusOrcamento = document.querySelector("#status-orcamento");
 const elLista = document.querySelector("#lista");
 
+function carregarItens() {
+  try {
+    const dadosSalvos = localStorage.getItem(CHAVE_STORAGE);
+
+    if (!dadosSalvos || dadosSalvos.trim() === "") {
+      return [];
+    }
+
+    const dadosConvertidos = JSON.parse(dadosSalvos);
+
+    if (!Array.isArray(dadosConvertidos)) {
+      return [];
+    }
+
+    return dadosConvertidos;
+  } catch (erro) {
+    console.error("Erro ao carregar itens do localStorage:", erro);
+    return [];
+  }
+}
+
+function salvarItens() {
+  try {
+    const dadosSerializados = JSON.stringify(itens);
+    localStorage.setItem(CHAVE_STORAGE, dadosSerializados);
+  } catch (erro) {
+    console.error("Erro ao salvar itens no localStorage:", erro);
+  }
+}
+
+let itens = carregarItens();
+
 function validarEntrada(nome, preco, quantidade) {
   if (!nome || nome.trim() === "") {
     return "Por favor, informe o nome do item.";
@@ -26,10 +58,10 @@ function validarEntrada(nome, preco, quantidade) {
   if (Number.isNaN(quantidade) || quantidade < 1) {
     return "A quantidade deve ser no mínimo 1.";
   }
-  return ""; 
+  return "";
 }
 
-function atualizarInterface() {
+function atualizarTela() {
   elLista.innerHTML = "";
   let total = 0;
 
@@ -77,27 +109,30 @@ btnAdicionar.addEventListener("click", function () {
 
   elMensagem.textContent = "";
   itens.push({ nome, preco, quantidade });
+  salvarItens();
 
   inputNome.value = "";
   inputPreco.value = "";
   inputQuantidade.value = "1";
   inputNome.focus();
 
-  atualizarInterface();
+  atualizarTela();
 });
 
 btnDesfazer.addEventListener("click", function () {
   if (itens.length > 0) {
     itens.pop();
+    salvarItens();
     elMensagem.textContent = "";
-    atualizarInterface();
+    atualizarTela();
   }
 });
 
 btnLimpar.addEventListener("click", function () {
   itens = [];
+  salvarItens();
   elMensagem.textContent = "";
-  atualizarInterface();
+  atualizarTela();
 });
 
-atualizarInterface();
+atualizarTela();
