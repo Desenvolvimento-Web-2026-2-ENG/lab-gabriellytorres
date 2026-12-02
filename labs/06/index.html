@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Compras</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Lista de Compras</h1>
+    <p class="subtitulo">Orçamento disponível: <strong>R$ 100,00</strong></p>
+
+    <section class="formulario">
+      <input type="text" id="nome" placeholder="Nome do item">
+      <input type="number" id="preco" step="0.01" min="0.01" placeholder="Preço (R$)">
+      <input type="number" id="quantidade" value="1" min="1" placeholder="Qtd">
+      <input
+        type="text"
+        id="categoria"
+        aria-label="Categoria do item"
+        placeholder="Categoria (opcional, ex: Mercearia)"
+        autocomplete="off"
+      >
+      <button type="button" id="btn-adicionar">Adicionar</button>
+    </section>
+
+    <p id="mensagem" class="mensagem" aria-live="polite"></p>
+
+    <section class="resumo">
+      <span>Itens: <strong id="qtd-itens">0</strong></span>
+      <span>Total: <strong id="total">R$ 0.00</strong></span>
+      <span>Saldo: <strong id="saldo">R$ 100.00</strong></span>
+    </section>
+
+    <p id="desconto" class="desconto"></p>
+    <p id="status-orcamento" class="status">Dentro do orçamento</p>
+
+    <ul id="lista" class="lista"></ul>
+
+    <div class="acoes">
+      <button type="button" id="btn-desfazer" class="btn-secundario">Desfazer último</button>
+      <button type="button" id="btn-limpar" class="btn-secundario">Limpar tudo</button>
+    </div>
+  </main>
+</body>
+</html>
